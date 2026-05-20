@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a1628" />
+  <meta name="description" content="BugShot — catch code bugs before the buzzer" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+  <title>BugShot</title>
+</head>
+<body>
+
+  <!-- ── HOME SCREEN ─────────────────────────────────────────── -->
+  <section id="screen-home" class="screen">
+    <div class="hero-art">🏀</div>
+    <h1 class="logo">Bug<span>Shot</span></h1>
+    <p class="tagline">Spot the bug. Beat the clock. Defend the court.</p>
+
+    <div style="display:flex;gap:0.6rem;flex-wrap:wrap;justify-content:center;">
+      <span class="level-badge" id="home-level">Lvl 1</span>
+      <span class="streak-badge" id="home-streak">0 🔥</span>
+    </div>
+
+    <div class="home-actions">
+      <button class="btn btn-primary" id="btn-play" style="font-size:1.1rem;padding:0.85rem 2.5rem;">
+        🏀 Play
+      </button>
+    </div>
+
+    <div class="card">
+      <p style="font-size:0.8rem;color:var(--grey);margin-bottom:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;">How to play</p>
+      <ul class="how-to-list">
+        <li><span class="ico">👀</span> Read the code snippet displayed each round</li>
+        <li><span class="ico">☝️</span> Tap the line that contains the bug</li>
+        <li><span class="ico">🏷️</span> Optionally select the bug type for bonus context</li>
+        <li><span class="ico">⚡</span> Submit before the 20-second buzzer</li>
+        <li><span class="ico">💪</span> Keep LeBron's stamina high for harder (higher-scoring) bugs</li>
+        <li><span class="ico">🏆</span> Win 3 rounds to level up and unlock content</li>
+      </ul>
+    </div>
+  </section>
+
+
+  <!-- ── GAME SCREEN ─────────────────────────────────────────── -->
+  <section id="screen-game" class="screen">
+
+    <!-- HUD -->
+    <div id="hud">
+      <div class="hud-score">
+        <div class="team">
+          <span class="team-name">You</span>
+          <span class="team-pts player" id="player-score">0</span>
+        </div>
+        <span class="sep">–</span>
+        <div class="team">
+          <span class="team-name">Opp</span>
+          <span class="team-pts opp" id="opp-score">0</span>
+        </div>
+      </div>
+
+      <div id="timer-wrap">
+        <div id="timer">20</div>
+        <div id="round-label">Round 1 / 3</div>
+      </div>
+    </div>
+
+    <!-- Stamina -->
+    <div id="stamina-wrap">
+      <div class="stamina-label">
+        <span>⚡ LeBron's Stamina</span>
+        <span><span id="stamina-val">70</span>%</span>
+      </div>
+      <div id="stamina-bar-track">
+        <div id="stamina-bar-fill" style="width:70%;background:#2ecc71;"></div>
+      </div>
+    </div>
+
+    <!-- Code panel -->
+    <div id="code-panel">
+      <div id="code-header">
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        <span style="margin-left:0.25rem;">bug.js</span>
+      </div>
+      <div id="code-body"></div>
+    </div>
+
+    <!-- Bug-type chips -->
+    <div>
+      <p id="bug-type-label" style="font-size:0.75rem;color:var(--grey);margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:1px;">Bug type (optional)</p>
+      <div id="bug-type-wrap"></div>
+    </div>
+
+    <!-- Hint text -->
+    <div id="hint-text"></div>
+
+    <!-- Submit / Hint row -->
+    <div id="submit-row">
+      <button class="btn btn-secondary btn-sm" id="btn-hint">💡 Hint (−5 stamina)</button>
+      <button class="btn btn-primary" id="btn-submit" style="flex:1;">Submit</button>
+    </div>
+
+  </section>
+
+
+  <!-- ── GAME-OVER SCREEN ─────────────────────────────────────── -->
+  <section id="screen-gameover" class="screen">
+    <div id="scoreboard">
+      <div class="final-verdict" id="final-verdict">Victory!</div>
+      <div class="final-sub" id="final-sub">LeBron is proud.</div>
+
+      <div class="final-score-row">
+        <div class="final-score-block player">
+          <span class="pts" id="final-player-pts">0</span>
+          <span class="lbl">You</span>
+        </div>
+        <span style="font-size:2rem;color:var(--grey);">–</span>
+        <div class="final-score-block opp">
+          <span class="pts" id="final-opp-pts">0</span>
+          <span class="lbl">Opp</span>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-cell">
+          <div class="val" id="stat-correct">0</div>
+          <div class="key">Correct</div>
+        </div>
+        <div class="stat-cell">
+          <div class="val" id="stat-wrong">0</div>
+          <div class="key">Wrong</div>
+        </div>
+        <div class="stat-cell">
+          <div class="val" id="stat-avg-time">--</div>
+          <div class="key">Avg Time</div>
+        </div>
+        <div class="stat-cell">
+          <div class="val" id="stat-streak">0</div>
+          <div class="key">Streak 🔥</div>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn btn-primary" id="btn-play-again" style="width:100%;">🏀 Play Again</button>
+    <button class="btn btn-secondary" id="btn-home" style="width:100%;">Home</button>
+  </section>
+
+
+  <!-- ── FEEDBACK OVERLAY ─────────────────────────────────────── -->
+  <div id="feedback-overlay">
+    <div id="feedback-card">
+      <div id="feedback-icon">🏀</div>
+      <div id="feedback-title" class="correct">+3 pts — Nice catch!</div>
+      <p id="feedback-body"></p>
+      <div id="feedback-hint-line"></div>
+      <button class="btn btn-primary" id="btn-feedback-next" style="width:100%;">Next Round →</button>
+    </div>
+  </div>
+
+  <!-- ── TOAST ────────────────────────────────────────────────── -->
+  <div id="toast"></div>
+
+  <script src="./game.js"></script>
+</body>
+</html>

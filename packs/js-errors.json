@@ -1,0 +1,118 @@
+{
+  "id": "js-errors-01",
+  "name": "JavaScript Errors",
+  "bugs": [
+    {
+      "id": "ref-01",
+      "code": "function greet(name) {\n  console.log('Hello, ' + naem);\n}\ngreet('Alice');",
+      "bugLine": 2,
+      "bugType": "ReferenceError",
+      "hint": "Check the variable name used inside the function.",
+      "explanation": "Line 2 uses 'naem' but the parameter is 'name' — a typo causes a ReferenceError."
+    },
+    {
+      "id": "ref-02",
+      "code": "let score = 0;\nfunction addPoints(pts) {\n  scroe += pts;\n}\naddPoints(10);",
+      "bugLine": 3,
+      "bugType": "ReferenceError",
+      "hint": "Is the variable name spelled correctly?",
+      "explanation": "Line 3 says 'scroe' but the variable declared on line 1 is 'score'."
+    },
+    {
+      "id": "ref-03",
+      "code": "const PI = 3.14159;\nfunction circleArea(r) {\n  return pi * r * r;\n}",
+      "bugLine": 3,
+      "bugType": "ReferenceError",
+      "hint": "JavaScript is case-sensitive.",
+      "explanation": "The constant is 'PI' (uppercase) but line 3 references 'pi' (lowercase)."
+    },
+    {
+      "id": "type-01",
+      "code": "function double(n) {\n  return n * 2;\n}\nlet result = double;\nconsole.log(result);",
+      "bugLine": 4,
+      "bugType": "TypeError",
+      "hint": "Are you calling the function or just referencing it?",
+      "explanation": "Line 4 assigns the function reference without calling it. Should be 'double(5)' for example."
+    },
+    {
+      "id": "type-02",
+      "code": "let user = null;\nconsole.log(user.name);",
+      "bugLine": 2,
+      "bugType": "TypeError",
+      "hint": "Can you access a property on a null value?",
+      "explanation": "Line 2 tries to access .name on null — this throws 'Cannot read properties of null'."
+    },
+    {
+      "id": "type-03",
+      "code": "let items = [1, 2, 3];\nlet total = items.reduce((a, b) => a + b);\nlet avg = total / items.lenght;",
+      "bugLine": 3,
+      "bugType": "TypeError",
+      "hint": "Check the property name on the array.",
+      "explanation": "Line 3 uses 'lenght' — the correct property is 'length'. This returns undefined, making avg NaN."
+    },
+    {
+      "id": "syn-01",
+      "code": "function sayHello(name {\n  console.log('Hi ' + name);\n}\nsayHello('Bob');",
+      "bugLine": 1,
+      "bugType": "SyntaxError",
+      "hint": "Look at the function parameter list.",
+      "explanation": "Line 1 is missing the closing ')' for the parameter list."
+    },
+    {
+      "id": "syn-02",
+      "code": "let x = 10;\nif (x > 5) {\n  console.log('big');\n} else \n  console.log('small');\n}",
+      "bugLine": 6,
+      "bugType": "SyntaxError",
+      "hint": "Count the braces.",
+      "explanation": "The else branch has no opening '{' on line 4, so the closing '}' on line 6 is unmatched."
+    },
+    {
+      "id": "logic-01",
+      "code": "function isEven(n) {\n  return n % 2 == 1;\n}\nconsole.log(isEven(4));",
+      "bugLine": 2,
+      "bugType": "LogicError",
+      "hint": "What should the remainder be for an even number?",
+      "explanation": "Line 2 checks '== 1' (odd), not '== 0' (even). isEven(4) returns false instead of true."
+    },
+    {
+      "id": "logic-02",
+      "code": "let arr = [10, 20, 30];\nfor (let i = 0; i <= arr.length; i++) {\n  console.log(arr[i]);\n}",
+      "bugLine": 2,
+      "bugType": "LogicError",
+      "hint": "What happens when i equals the array length?",
+      "explanation": "Line 2 uses '<=' instead of '<'. When i equals arr.length (3), arr[3] is undefined — off-by-one error."
+    },
+    {
+      "id": "logic-03",
+      "code": "function max(a, b) {\n  if (a < b) {\n    return a;\n  }\n  return b;\n}",
+      "bugLine": 2,
+      "bugType": "LogicError",
+      "hint": "Which value should be returned when a is smaller?",
+      "explanation": "Line 2 returns 'a' when a < b, but max() should return the larger value 'b'."
+    },
+    {
+      "id": "ref-04",
+      "code": "const TAX_RATE = 0.08;\nfunction calcTotal(price) {\n  return price + (price * taxRate);\n}",
+      "bugLine": 3,
+      "bugType": "ReferenceError",
+      "hint": "Check the constant name's capitalization.",
+      "explanation": "Line 3 uses 'taxRate' but the constant is 'TAX_RATE' — wrong casing causes a ReferenceError."
+    },
+    {
+      "id": "freebie-01",
+      "code": "let x = 5\nlet y = 10;\nconsole.log(x + y);",
+      "bugLine": 1,
+      "bugType": "SyntaxError",
+      "hint": "Every statement should end with a semicolon.",
+      "explanation": "Line 1 is missing a semicolon. While JS allows this via ASI, it's a common source of bugs."
+    },
+    {
+      "id": "freebie-02",
+      "code": "function add(a, b) {\n  return a + b;\n}\nconsole.log(add(2, 3, 4));",
+      "bugLine": 4,
+      "bugType": "LogicError",
+      "hint": "How many parameters does the function accept?",
+      "explanation": "Line 4 passes 3 arguments but 'add' only accepts 2. The third argument (4) is silently ignored."
+    }
+  ]
+}
